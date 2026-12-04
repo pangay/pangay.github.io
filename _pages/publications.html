@@ -1,31 +1,26 @@
 ---
-layout: archive
-title: "Papers"
+layout: academic
+title: Publications
 permalink: /papers/
 redirect_from:
   - /publications/
-author_profile: true
+author_profile: false
+description: "Selected journal articles, conference papers, and preprints by Aoyu Pang."
 ---
+<header class="page-heading">
+  <h1>Publications</h1>
+  <p>Selected papers on traffic signal control, air–ground mobility, and reinforcement learning.</p>
+  <a href="{{ site.author.googlescholar }}">Full list on Google Scholar</a>
+</header>
 
-<div class="paper-intro">
-  <p>
-    This page collects my research papers and preprints. I will keep expanding it with abstracts, code links, slides, and BibTeX entries.
-  </p>
-  {% if site.author.googlescholar %}
-    <a class="paper-scholar" href="{{ site.author.googlescholar }}">Google Scholar</a>
-  {% endif %}
-</div>
-
-{% assign papers = site.publications | sort: "date" | reverse %}
-
-{% assign section_title = "Preprints" %}
-{% assign section_categories = "preprint,preprints" | split: "," %}
-{% include paper-section.html %}
-
-{% assign section_title = "Conference Papers" %}
-{% assign section_categories = "conference,conferences" | split: "," %}
-{% include paper-section.html %}
-
-{% assign section_title = "Journal Articles" %}
-{% assign section_categories = "journal,journals,manuscript,manuscripts" | split: "," %}
-{% include paper-section.html %}
+{% for group in site.data.publication_groups %}
+  {% assign papers = site.publications | where: 'category', group.id | sort: 'year' | reverse %}
+  <section class="publication-group" aria-labelledby="{{ group.id }}">
+    <div class="section-heading">
+      <h2 id="{{ group.id }}">{{ group.title }}</h2>
+    </div>
+    {% for paper in papers %}
+      {% include academic-paper.html paper=paper %}
+    {% endfor %}
+  </section>
+{% endfor %}

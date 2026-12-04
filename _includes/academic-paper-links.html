@@ -1,0 +1,9 @@
+{% assign source_url = include.paper.paperurl %}
+{% if include.paper.doi %}
+  {% assign source_url = include.paper.doi | prepend: 'https://doi.org/' %}
+{% endif %}
+<div class="publication-links">
+  {% if source_url %}<a href="{{ source_url }}" aria-label="Paper: {{ include.paper.title | escape }}">{% if include.paper.category == 'preprint' %}arXiv{% else %}Paper{% endif %}</a>{% endif %}
+  {% if include.paper.preprint %}<a href="{{ include.paper.preprint }}" aria-label="arXiv: {{ include.paper.title | escape }}">arXiv</a>{% endif %}
+  {% if include.paper.code %}<a href="{{ include.paper.code }}" aria-label="Code: {{ include.paper.title | escape }}">Code</a>{% endif %}
+</div>

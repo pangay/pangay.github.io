@@ -1,0 +1,8 @@
+- id: first-author-journal
+  title: First-author journal articles
+- id: conference
+  title: Conference papers
+- id: coauthored-journal
+  title: Co-authored journal articles
+- id: preprint
+  title: Preprints

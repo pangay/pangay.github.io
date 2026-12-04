@@ -1,0 +1,10 @@
+{% assign projects = site.publications | where_exp: 'paper', 'paper.project_order != nil' | sort: 'project_order' %}
+<div class="project-grid">
+  {% for project in projects limit: include.limit %}
+    <article class="project">
+      <h3>{{ project.project | escape }}</h3>
+      <p>{{ project.project_description | escape }}</p>
+      <a href="{{ project.code }}" aria-label="{{ project.project | escape }} on GitHub">View on GitHub</a>
+    </article>
+  {% endfor %}
+</div>

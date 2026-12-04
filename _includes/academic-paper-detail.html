@@ -1,0 +1,16 @@
+<article class="paper-detail">
+  <header class="page-heading">
+    <p class="eyebrow">{{ page.short_venue }} {{ page.year }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.authors | escape | replace: 'Aoyu Pang', '<strong>Aoyu Pang</strong>' }}</p>
+  </header>
+  <p><em>{{ page.venue | escape }}</em>, {{ page.year }}{% if page.assessment %} · {{ page.assessment }}{% endif %}</p>
+  <h2>Research summary</h2>
+  <p>{{ page.summary | escape }}</p>
+  {% if page.abstract %}
+    <h2>Abstract</h2>
+    {{ page.abstract | markdownify }}
+  {% endif %}
+  {% include academic-paper-links.html paper=page %}
+  <p class="back-link"><a href="{{ '/papers/' | relative_url }}">All selected publications</a></p>
+</article>

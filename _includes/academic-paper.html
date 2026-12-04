@@ -1,0 +1,9 @@
+<article id="{{ include.paper.slug | default: include.paper.title | slugify }}" class="publication">
+  <p class="publication-meta">{{ include.paper.short_venue }} <span>{{ include.paper.year }}{% if include.paper.track %} · {{ include.paper.track }}{% endif %}</span></p>
+  <div>
+    <h3><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
+    <p class="publication-authors">{{ include.paper.authors | escape | replace: 'Aoyu Pang', '<strong>Aoyu Pang</strong>' }}</p>
+    <p class="publication-summary">{{ include.paper.summary | escape }}</p>
+    {% include academic-paper-links.html paper=include.paper %}
+  </div>
+</article>
